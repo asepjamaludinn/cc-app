@@ -1,10 +1,11 @@
 #!/bin/bash
 
 # Konfigurasi
-VPS_IP="203.0.113.50"
+VPS_IP="192.168.1.10"
 VPS_USER="deploy"
-APP_DIR="~/apps/my-cloud-app"
-REPO_URL="https://github.com/username/my-cloud-app.git"
+APP_DIR="~/apps/cc-app"
+REPO_URL="https://github.com/asepjamaludinn/cc-app"
+PM2_APP_NAME="cc-app"
 
 echo "🚀 Starting deployment to VPS..."
 
@@ -15,7 +16,7 @@ git push origin main
 # 2. SSH ke VPS dan pull latest code
 echo "🖥️ Connecting to VPS and pulling updates..."
 ssh $VPS_USER@$VPS_IP << 'REMOTE'
-  cd ~/apps/my-cloud-app
+  cd ~/apps/cc-app
   echo "⬇️ Pulling latest code..."
   git pull origin main
 
@@ -23,7 +24,7 @@ ssh $VPS_USER@$VPS_IP << 'REMOTE'
   npm install --production
 
   echo "🔄 Restarting application with PM2..."
-  pm2 reload my-cloud-app --update-env
+  pm2 reload cc-app --update-env
 
   echo "✅ Deployment completed!"
 REMOTE
